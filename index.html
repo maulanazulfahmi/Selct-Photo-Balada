@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BALADA SELECT — Platform Seleksi Foto &amp; Editing | Balada Media</title>
+  <meta name="description" content="Platform seleksi foto klien, manajemen proyek, dan alur editing terintegrasi Google Drive & Lightroom milik Balada Media." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bgPrimary: '#0C111B',
+            bgSecondary: '#151D2B',
+            surface: '#1C2738',
+            accent: '#7699C7',
+            highlight: '#DCE6F4',
+            success: '#36B37E',
+            warning: '#E9AD52',
+            danger: '#E05D5D',
+            textMain: '#F5F7FA',
+            textMuted: '#A0ACBC',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #0C111B; color: #F5F7FA; }
+    .glass {
+      background: rgba(21, 29, 43, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(118, 153, 199, 0.14);
+    }
+    .glass-card {
+      background: rgba(28, 39, 56, 0.55);
+      border: 1px solid rgba(220, 230, 244, 0.08);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover { border-color: rgba(118, 153, 199, 0.35); transform: translateY(-2px); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0C111B; }
+    ::-webkit-scrollbar-thumb { background: #1C2738; border-radius: 4px; }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col selection:bg-accent/30 selection:text-highlight">
+
+  <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+  <div id="viewLanding" class="flex-1 flex flex-col">
+    <header class="sticky top-0 z-50 glass border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-surface border border-accent/30 flex items-center justify-center text-accent">
+            <i data-lucide="aperture" class="w-5 h-5"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm font-semibold tracking-[0.14em] text-textMain">BALADA SELECT</span>
+            <span class="block text-[10px] tracking-[0.18em] text-textMuted uppercase">by Balada Media</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-2.5">
+          <button onclick="openAdminWhatsApp('Halo Admin Balada Media, saya ingin bertanya tentang layanan seleksi foto.')" class="hidden sm:flex items-center gap-1.5 px-3 py-2 text-xs text-textMuted hover:text-success transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp Admin
+          </button>
+          <button onclick="openModal('loginModal')" class="px-3.5 py-2 text-xs sm:text-sm font-medium text-highlight hover:text-white transition-colors">
+            Login Tim
+          </button>
+          <button onclick="openModal('clientModal')" class="px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-accent text-bgPrimary hover:bg-highlight transition-colors flex items-center gap-1.5">
+            <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
+            Akses Klien
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="relative pt-20 pb-20 sm:pt-28 sm:pb-28 overflow-hidden">
+        <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-accent/10 blur-[120px]"></div>
+        <div class="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/80 border border-accent/25 text-xs font-medium text-highlight mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+            Balada Media • Siap Pakai Langsung
+          </div>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.12]">
+            Seleksi Foto &amp; Manajemen Editing dalam Satu Platform Elegan.
+          </h1>
+          <p class="mt-5 text-sm sm:text-lg text-textMuted max-w-2xl mx-auto leading-relaxed">
+            Klien cukup buka link privat dari WhatsApp untuk memilih foto favorit. Pilihan langsung terkunci otomatis, tersinkron ke tim editor, dan terhubung dengan Google Drive.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <button onclick="openModal('clientModal')" class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-accent text-bgPrimary font-semibold text-sm hover:bg-highlight transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="images" class="w-4 h-4"></i>
+              Masukkan Token Klien
+            </button>
+            <button onclick="openModal('loginModal')" class="w-full sm:w-auto px-7 py-3.5 rounded-lg bg-surface border border-white/15 text-textMain font-medium text-sm hover:border-accent transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="layout-dashboard" class="w-4 h-4 text-accent"></i>
+              Masuk Dashboard Admin / Editor
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-16 bg-bgSecondary/50 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="glass-card rounded-xl p-6">
+            <p class="text-accent font-mono text-xs mb-2">LANGKAH 01</p>
+            <h3 class="text-base font-semibold">Upload ke Drive &amp; Buat Proyek</h3>
+            <p class="text-xs sm:text-sm text-textMuted mt-2">Tempel link folder Google Drive dari akun mana pun, tentukan kuota foto, lalu kirim link WA otomatis ke klien.</p>
+          </div>
+          <div class="glass-card rounded-xl p-6">
+            <p class="text-accent font-mono text-xs mb-2">LANGKAH 02</p>
+            <h3 class="text-base font-semibold">Klien Pilih &amp; Kunci Otomatis</h3>
+            <p class="text-xs sm:text-sm text-textMuted mt-2">Klien memilih foto dari HP/laptop tanpa perlu login. Setelah klik Kirim, galeri terkunci &amp; daftar file siap untuk editor.</p>
+          </div>
+          <div class="glass-card rounded-xl p-6">
+            <p class="text-accent font-mono text-xs mb-2">LANGKAH 03</p>
+            <h3 class="text-base font-semibold">Edit Lightroom &amp; Delivery</h3>
+            <p class="text-xs sm:text-sm text-textMuted mt-2">Editor mengunduh manifest JSON/CSV, proses editing di Lightroom, dan klien mengunduh hasil akhir lewat link yang sama.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/5 py-6 text-center text-xs text-textMuted">
+      &copy; 2026 <strong class="text-textMain">BALADA SELECT</strong> — Balada Media. WhatsApp Admin: 085373863898
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 2: DASHBOARD ADMIN / EDITOR ==================== -->
+  <div id="viewDashboard" class="hidden flex-1 flex flex-col bg-bgPrimary">
+    <header class="sticky top-0 z-40 glass border-b border-white/5 h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="switchView('landing')" class="w-8 h-8 rounded-lg bg-surface border border-accent/30 flex items-center justify-center text-accent shrink-0" title="Kembali ke Beranda">
+          <i data-lucide="aperture" class="w-4 h-4"></i>
+        </button>
+        <div class="min-w-0">
+          <p class="text-sm font-semibold truncate">BALADA SELECT — Dashboard</p>
+          <p id="dashUserLabel" class="text-[11px] text-textMuted truncate">Super Admin: maulanazulfahmi026@gmail.com</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden sm:flex bg-bgPrimary p-1 rounded-lg border border-white/10">
+          <button id="btnRoleAdmin" onclick="setDashRole('admin')" class="px-3 py-1 rounded text-xs font-medium bg-surface text-highlight">Admin</button>
+          <button id="btnRoleEditor" onclick="setDashRole('editor')" class="px-3 py-1 rounded text-xs font-medium text-textMuted hover:text-textMain">Editor</button>
+        </div>
+        <button onclick="openModal('gdriveModal')" class="px-3 py-1.5 rounded-lg bg-surface border border-white/15 text-xs font-medium text-highlight hover:border-accent flex items-center gap-1.5">
+          <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-accent"></i>
+          <span class="hidden md:inline">Sync Google Drive</span>
+        </button>
+        <button onclick="openModal('newProjectModal')" id="btnNewProject" class="px-3 py-1.5 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight flex items-center gap-1">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i> Proyek Baru
+        </button>
+        <button onclick="switchView('landing')" class="p-2 rounded-lg text-textMuted hover:text-textMain hover:bg-surface/60" title="Keluar">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+      <!-- Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Total Proyek</p>
+          <p id="statTotal" class="text-2xl font-semibold mt-1">0</p>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Menunggu Seleksi</p>
+          <p id="statPending" class="text-2xl font-semibold text-warning mt-1">0</p>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Siap / On Editing</p>
+          <p id="statEditing" class="text-2xl font-semibold text-accent mt-1">0</p>
+        </div>
+        <div class="glass rounded-xl p-4">
+          <p class="text-xs text-textMuted">Selesai (Delivered)</p>
+          <p id="statDone" class="text-2xl font-semibold text-success mt-1">0</p>
+        </div>
+      </div>
+
+      <!-- Projects Table -->
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-white/5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 id="dashTableTitle" class="text-base font-semibold">Daftar Proyek Balada Media</h2>
+            <p class="text-xs text-textMuted">Data tersimpan otomatis di browser ini. Gunakan tombol <strong>Kirim WA</strong> untuk membagikan link ke klien.</p>
+          </div>
+          <button onclick="setDashRole(dashRole === 'admin' ? 'editor' : 'admin')" class="sm:hidden self-start px-3 py-1 rounded-lg bg-surface border border-white/10 text-xs text-highlight">
+            Ganti Mode: <span id="mobileRoleTxt">Admin</span>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-bgSecondary text-textMuted uppercase tracking-wider text-[10px]">
+              <tr>
+                <th class="px-4 py-3">Proyek</th>
+                <th class="px-4 py-3">Klien / WA</th>
+                <th class="px-4 py-3">Seleksi</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dashProjectsBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== VIEW 3: PORTAL KLIEN ==================== -->
+  <div id="viewClient" class="hidden flex-1 flex flex-col bg-bgPrimary">
+    <header class="sticky top-0 z-40 glass border-b border-white/5 h-16 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="switchView('landing')" class="w-8 h-8 rounded-lg bg-surface border border-accent/30 flex items-center justify-center text-accent shrink-0" title="Beranda">
+          <i data-lucide="aperture" class="w-4 h-4"></i>
+        </button>
+        <div class="min-w-0">
+          <p id="clientProjectTitle" class="text-sm font-semibold truncate">Galeri Proyek</p>
+          <p id="clientProjectMeta" class="text-[11px] font-mono text-accent truncate">BM-2026-001</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="clientStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-highlight border border-accent/30">Seleksi</span>
+        <button onclick="openAdminWhatsApp('Halo Admin Balada Media, saya butuh bantuan untuk galeri foto ' + activeClientProject?.id)" class="p-2 rounded-lg bg-success/15 text-success border border-success/30" title="Chat Admin WA">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 pb-28 space-y-5">
+      <div class="glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 id="clientHeaderName" class="text-lg sm:text-xl font-semibold">Pilih Foto Favorit Anda</h1>
+          <p class="text-xs text-textMuted mt-0.5">Klik foto untuk memilih. Pilihan tersimpan otomatis &amp; akan dikunci saat Anda klik <strong>Kirim Seleksi Final</strong>.</p>
+        </div>
+        <div class="bg-bgPrimary border border-white/10 rounded-xl px-4 py-2.5 text-center shrink-0">
+          <p class="text-[10px] uppercase tracking-wider text-textMuted">Dipilih</p>
+          <p id="clientCounter" class="text-lg font-bold text-highlight">0 / 0</p>
+        </div>
+      </div>
+
+      <div id="clientPhotoGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+    </main>
+
+    <!-- Bottom Sticky Action Bar -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 glass border-t border-accent/25 px-4 sm:px-6 py-3.5">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+        <p id="clientBarText" class="text-xs sm:text-sm font-medium text-textMain">0 foto dipilih</p>
+        <button id="clientSubmitBtn" onclick="submitClientSelection()" class="px-5 py-2.5 rounded-lg bg-success text-bgPrimary text-xs font-semibold hover:opacity-90 flex items-center gap-1.5">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i> Kirim Seleksi Final
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Client Token Modal -->
+  <div id="clientModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('clientModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Akses Galeri Klien</h3>
+      <p class="text-xs text-textMuted mb-4">Masukkan token proyek (contoh: <code class="text-highlight">rina-dimas-001</code>).</p>
+      <form onsubmit="handleClientToken(event)" class="space-y-4">
+        <input id="tokenInput" type="text" required value="rina-dimas-001" placeholder="Masukkan token proyek..." class="w-full px-4 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-accent text-bgPrimary font-semibold text-sm hover:bg-highlight">Buka Galeri Privat</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Login Admin / Editor</h3>
+      <p class="text-xs text-textMuted mb-4">Super Admin default: <code class="text-highlight">maulanazulfahmi026@gmail.com</code></p>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <input id="loginEmail" type="email" required value="maulanazulfahmi026@gmail.com" class="w-full px-4 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        <input id="loginPass" type="password" required value="balada123" placeholder="Kata sandi" class="w-full px-4 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+        <button type="submit" class="w-full py-2.5 rounded-lg bg-accent text-bgPrimary font-semibold text-sm hover:bg-highlight">Masuk ke Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- New Project Modal -->
+  <div id="newProjectModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-lg rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('newProjectModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Buat Proyek Baru</h3>
+      <p class="text-xs text-textMuted mb-4">Kode proyek &amp; link privat klien akan dibuat otomatis.</p>
+      <form onsubmit="handleCreateProject(event)" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-textMuted mb-1">Nama Klien</label>
+            <input id="npClient" type="text" required placeholder="Contoh: Nadia & Rizky" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-textMuted mb-1">No. WA Klien</label>
+            <input id="npPhone" type="text" placeholder="0812xxxx" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-textMuted mb-1">Judul Sesi</label>
+            <input id="npTitle" type="text" required placeholder="Prewedding / Wedding" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-textMuted mb-1">Kuota Seleksi (Maks. Foto)</label>
+            <input id="npLimit" type="number" min="1" value="4" class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-sm text-textMain focus:outline-none focus:border-accent" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] text-textMuted mb-1">Link Folder Google Drive (Opsional, dari akun mana pun)</label>
+          <input id="npDrive" type="text" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3.5 py-2 rounded-lg bg-bgPrimary border border-white/15 text-xs font-mono text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('newProjectModal')" class="px-4 py-2 rounded-lg bg-surface text-xs text-textMuted">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-accent text-bgPrimary text-xs font-semibold hover:bg-highlight">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Google Drive Sync Modal -->
+  <div id="gdriveModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass w-full max-w-md rounded-2xl p-6 border border-accent/25 relative">
+      <button onclick="closeModal('gdriveModal')" class="absolute top-4 right-4 text-textMuted hover:text-textMain"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <h3 class="text-lg font-semibold mb-1">Integrasi Folder Google Drive</h3>
+      <p class="text-xs text-textMuted mb-4">Tempel URL penuh folder Google Drive dari akun mana pun (set akses ke <em>Siapa saja yang memiliki link - Pelihat</em>).</p>
+      <form onsubmit="handleGDriveSync(event)" class="space-y-4">
+        <div>
+          <label for="gdriveFolderId" class="block text-xs font-medium text-textMuted mb-1.5">Link Folder Google Drive</label>
+          <input id="gdriveFolderId" type="text" required placeholder="https://drive.google.com/drive/folders/..." class="w-full px-4 py-2.5 rounded-lg bg-bgPrimary border border-white/15 text-sm font-mono text-textMain focus:outline-none focus:border-accent" />
+        </div>
+        <div class="flex gap-2.5">
+          <button type="button" onclick="openDriveFolderUrl()" class="flex-1 py-2.5 rounded-lg bg-surface border border-white/15 text-xs font-medium text-textMain hover:border-accent">Buka di Drive</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-lg bg-accent text-bgPrimary font-semibold text-xs hover:bg-highlight">Simpan Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-[60] glass border border-accent/40 px-4 py-3 rounded-xl shadow-2xl text-xs text-textMain max-w-xs"></div>
+
+  <script>
+    const ADMIN_WA = '6285373863898';
+    const STORAGE_KEY = 'balada_select_projects_v1';
+    let dashRole = 'admin';
+    let activeClientProject = null;
+
+    const DEFAULT_PHOTOS = [
+      { id: 'DRV-01', name: 'BM_0401.CR3', title: 'Opening Ceremony', color: '1a2436' },
+      { id: 'DRV-02', name: 'BM_0408.CR3', title: 'Bride Portrait', color: '151d2b' },
+      { id: 'DRV-03', name: 'BM_0415.CR3', title: 'Ring Exchange', color: '202d42' },
+      { id: 'DRV-04', name: 'BM_0422.CR3', title: 'Golden Hour', color: '182233' },
+      { id: 'DRV-05', name: 'BM_0430.CR3', title: 'Family Stage', color: '1c2738' },
+      { id: 'DRV-06', name: 'BM_0439.CR3', title: 'First Dance', color: '141b29' },
+    ];
+
+    function loadProjects() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch {}
+      return [
+        {
+          id: 'BM-2026-001',
+          token: 'rina-dimas-001',
+          title: 'Wedding Rina & Dimas',
+          client: 'Rina & Dimas',
+          phone: '085373863898',
+          limit: 3,
+          selectedIds: ['DRV-01'],
+          status: 'SELECTION IN PROGRESS',
+          driveFolderId: ''
+        },
+        {
+          id: 'BM-2026-002',
+          token: 'salsa-grad-002',
+          title: 'Graduation Salsabila',
+          client: 'Salsabila Putri',
+          phone: '',
+          limit: 4,
+          selectedIds: ['DRV-02', 'DRV-03', 'DRV-04'],
+          status: 'READY FOR EDITING',
+          driveFolderId: ''
+        }
+      ];
+    }
+
+    let projects = loadProjects();
+    function saveProjects() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+    }
+
+    function openAdminWhatsApp(text) {
+      window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function extractDriveFolderId(input) {
+      const trimmed = (input || '').trim();
+      const folderMatch = trimmed.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (folderMatch) return folderMatch[1];
+      const idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (idMatch) return idMatch[1];
+      if (/^[a-zA-Z0-9_-]{10,}$/.test(trimmed)) return trimmed;
+      return '';
+    }
+
+    function openModal(id) {
+      if (id === 'gdriveModal') {
+        document.getElementById('gdriveFolderId').value = localStorage.getItem('balada_default_drive') || '';
+      }
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function switchView(view) {
+      document.getElementById('viewLanding').classList.toggle('hidden', view !== 'landing');
+      document.getElementById('viewDashboard').classList.toggle('hidden', view !== 'dashboard');
+      document.getElementById('viewClient').classList.toggle('hidden', view !== 'client');
+      if (view === 'dashboard') renderDashboard();
+      if (view === 'client') renderClientPortal();
+      window.scrollTo(0, 0);
+      lucide.createIcons();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      document.getElementById('dashUserLabel').textContent =
+        email.toLowerCase() === 'maulanazulfahmi026@gmail.com'
+          ? `Super Admin: ${email}`
+          : `Editor: ${email}`;
+      setDashRole(email.toLowerCase() === 'maulanazulfahmi026@gmail.com' ? 'admin' : 'editor');
+      closeModal('loginModal');
+      switchView('dashboard');
+      showToast('Berhasil masuk ke Dashboard!');
+    }
+
+    function handleClientToken(e) {
+      e.preventDefault();
+      const token = document.getElementById('tokenInput').value.trim().toLowerCase();
+      const found = projects.find(p => p.token.toLowerCase() === token || p.id.toLowerCase() === token);
+      if (!found) {
+        showToast('Token tidak ditemukan. Coba: rina-dimas-001');
+        return;
+      }
+      activeClientProject = found;
+      closeModal('clientModal');
+      switchView('client');
+    }
+
+    function setDashRole(role) {
+      dashRole = role;
+      const isAdmin = role === 'admin';
+      document.getElementById('btnRoleAdmin').className = isAdmin ? 'px-3 py-1 rounded text-xs font-medium bg-surface text-highlight' : 'px-3 py-1 rounded text-xs font-medium text-textMuted hover:text-textMain';
+      document.getElementById('btnRoleEditor').className = !isAdmin ? 'px-3 py-1 rounded text-xs font-medium bg-surface text-highlight' : 'px-3 py-1 rounded text-xs font-medium text-textMuted hover:text-textMain';
+      document.getElementById('mobileRoleTxt').textContent = isAdmin ? 'Admin' : 'Editor';
+      document.getElementById('btnNewProject').classList.toggle('hidden', !isAdmin);
+      document.getElementById('dashTableTitle').textContent = isAdmin ? 'Daftar Proyek Balada Media (Admin)' : 'Antrean Editing (Workspace Editor)';
+      renderDashboard();
+    }
+
+    function statusBadge(status) {
+      const cls =
+        status === 'DELIVERED' ? 'bg-success/15 text-success border-success/30' :
+        status === 'READY FOR EDITING' ? 'bg-accent/15 text-highlight border-accent/30' :
+        'bg-warning/15 text-warning border-warning/30';
+      return `<span class="inline-flex px-2.5 py-0.5 rounded-full text-[10px] font-medium border ${cls}">${status}</span>`;
+    }
+
+    function renderDashboard() {
+      document.getElementById('statTotal').textContent = projects.length;
+      document.getElementById('statPending').textContent = projects.filter(p => p.status === 'SELECTION IN PROGRESS').length;
+      document.getElementById('statEditing').textContent = projects.filter(p => p.status === 'READY FOR EDITING').length;
+      document.getElementById('statDone').textContent = projects.filter(p => p.status === 'DELIVERED').length;
+
+      document.getElementById('dashProjectsBody').innerHTML = projects.map(p => `
+        <tr class="hover:bg-surface/30">
+          <td class="px-4 py-3.5">
+            <p class="font-medium text-textMain">${p.title}</p>
+            <p class="text-[11px] font-mono text-accent">${p.id}</p>
+          </td>
+          <td class="px-4 py-3.5 text-textMuted">
+            <p>${p.client}</p>
+            <p class="text-[11px] font-mono">${p.phone || '-'}</p>
+          </td>
+          <td class="px-4 py-3.5">
+            <span class="font-semibold text-highlight">${p.selectedIds.length}</span> / ${p.limit}
+          </td>
+          <td class="px-4 py-3.5">${statusBadge(p.status)}</td>
+          <td class="px-4 py-3.5 text-right whitespace-nowrap space-x-1.5">
+            <button onclick="openProjectAsClient('${p.token}')" class="px-2.5 py-1 rounded bg-surface border border-white/10 text-textMain hover:border-accent">Buka Galeri</button>
+            <button onclick="sendProjectWA('${p.id}')" class="px-2.5 py-1 rounded bg-success/15 text-success border border-success/30 hover:bg-success/25">Kirim WA</button>
+            ${dashRole === 'admin' && p.status !== 'DELIVERED' ? `
+              <button onclick="markDelivered('${p.id}')" class="px-2.5 py-1 rounded bg-accent text-bgPrimary font-semibold hover:bg-highlight">Approve</button>
+            ` : `
+              <button onclick="exportManifest('${p.id}')" class="px-2.5 py-1 rounded bg-bgSecondary border border-white/10 text-highlight hover:border-accent">JSON</button>
+            `}
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openProjectAsClient(token) {
+      activeClientProject = projects.find(p => p.token === token);
+      if (activeClientProject) switchView('client');
+    }
+
+    function sendProjectWA(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const phone = (p.phone || ADMIN_WA).replace(/^0/, '62').replace(/\D/g, '');
+      const url = `${window.location.origin}${window.location.pathname}?token=${p.token}`;
+      const msg = `Halo ${p.client}, galeri foto *${p.title}* sudah siap.\nSilakan buka link berikut untuk memilih maksimal *${p.limit} foto favorit*:\n${url}\n\nToken: ${p.token}`;
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function markDelivered(id) {
+      const p = projects.find(x => x.id === id);
+      if (p) {
+        p.status = 'DELIVERED';
+        saveProjects();
+        renderDashboard();
+        showToast(`Proyek ${id} disetujui & berstatus DELIVERED!`);
+      }
+    }
+
+    function exportManifest(id) {
+      const p = projects.find(x => x.id === id);
+      if (!p) return;
+      const manifest = {
+        project_id: p.id,
+        client: p.client,
+        drive_folder_id: p.driveFolderId || null,
+        selected_files: DEFAULT_PHOTOS.filter(ph => p.selectedIds.includes(ph.id))
+      };
+      const blob = new Blob([JSON.stringify(manifest, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `manifest-${p.id}.json`;
+      a.click();
+      showToast(`Manifest ${p.id}.json berhasil diunduh!`);
+    }
+
+    function handleCreateProject(e) {
+      e.preventDefault();
+      const client = document.getElementById('npClient').value.trim();
+      const phone = document.getElementById('npPhone').value.trim();
+      const title = document.getElementById('npTitle').value.trim();
+      const limit = parseInt(document.getElementById('npLimit').value, 10) || 4;
+      const driveFolderId = extractDriveFolderId(document.getElementById('npDrive').value);
+      const num = String(projects.length + 1).padStart(3, '0');
+      const id = `BM-2026-${num}`;
+      const token = `${client.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${num}`;
+
+      projects.unshift({ id, token, title, client, phone, limit, selectedIds: [], status: 'SELECTION IN PROGRESS', driveFolderId });
+      saveProjects();
+      closeModal('newProjectModal');
+      renderDashboard();
+      e.target.reset();
+      showToast(`Proyek ${id} berhasil dibuat!`);
+    }
+
+    function handleGDriveSync(e) {
+      e.preventDefault();
+      const raw = document.getElementById('gdriveFolderId').value.trim();
+      const folderId = extractDriveFolderId(raw);
+      if (!folderId) {
+        showToast('Link Google Drive tidak valid.');
+        return;
+      }
+      localStorage.setItem('balada_default_drive', raw);
+      closeModal('gdriveModal');
+      showToast(`Folder Drive tersimpan (ID: ${folderId})`);
+    }
+
+    function openDriveFolderUrl() {
+      const folderId = extractDriveFolderId(document.getElementById('gdriveFolderId').value);
+      if (!folderId) { showToast('Masukkan link folder Google Drive dulu.'); return; }
+      window.open(`https://drive.google.com/drive/folders/${folderId}`, '_blank');
+    }
+
+    function renderClientPortal() {
+      const p = activeClientProject || projects[0];
+      activeClientProject = p;
+      const locked = p.status !== 'SELECTION IN PROGRESS';
+
+      document.getElementById('clientProjectTitle').textContent = p.title;
+      document.getElementById('clientProjectMeta').textContent = `${p.id} • Kuota ${p.limit} foto`;
+      document.getElementById('clientCounter').textContent = `${p.selectedIds.length} / ${p.limit}`;
+      document.getElementById('clientBarText').textContent = locked ? `Seleksi terkunci (${p.status})` : `${p.selectedIds.length} dari ${p.limit} foto dipilih`;
+
+      const badge = document.getElementById('clientStatusBadge');
+      badge.textContent = p.status === 'DELIVERED' ? 'Selesai / Siap Unduh' : locked ? 'Terkunci' : 'Seleksi Berjalan';
+      badge.className = p.status === 'DELIVERED'
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-success/15 text-success border border-success/30'
+        : locked
+        ? 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-warning/15 text-warning border border-warning/30'
+        : 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-accent/15 text-highlight border border-accent/30';
+
+      const submitBtn = document.getElementById('clientSubmitBtn');
+      submitBtn.disabled = locked;
+      submitBtn.className = locked
+        ? 'px-5 py-2.5 rounded-lg bg-surface text-textMuted border border-white/10 text-xs font-semibold cursor-not-allowed flex items-center gap-1.5'
+        : 'px-5 py-2.5 rounded-lg bg-success text-bgPrimary text-xs font-semibold hover:opacity-90 flex items-center gap-1.5';
+      submitBtn.innerHTML = locked ? '<i data-lucide="lock" class="w-3.5 h-3.5"></i> Seleksi Terkunci' : '<i data-lucide="lock" class="w-3.5 h-3.5"></i> Kirim Seleksi Final';
+
+      document.getElementById('clientPhotoGrid').innerHTML = DEFAULT_PHOTOS.map(ph => {
+        const selected = p.selectedIds.includes(ph.id);
+        return `
+          <button type="button" onclick="toggleClientPhoto('${ph.id}')" class="relative rounded-xl overflow-hidden border text-left transition-all ${
+            selected ? 'border-accent ring-2 ring-accent/40' : 'border-white/10 hover:border-white/25'
+          }">
+            <div class="aspect-[4/3] bg-surface">
+              <img src="https://placehold.co/600x450/${ph.color}/${p.status === 'DELIVERED' ? '36B37E' : '7699C7'}?text=${encodeURIComponent(ph.name)}" alt="${ph.title}" class="w-full h-full object-cover" />
+            </div>
+            <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full flex items-center justify-center border text-xs font-bold ${
+              selected ? 'bg-accent border-accent text-bgPrimary' : 'bg-black/50 border-white/30 text-transparent'
+            }">✓</div>
+            <div class="p-2.5 bg-surface/95 flex items-center justify-between text-[11px]">
+              <span class="font-medium truncate">${ph.title}</span>
+              <span class="font-mono text-textMuted">${ph.name}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleClientPhoto(photoId) {
+      const p = activeClientProject;
+      if (!p) return;
+      if (p.status !== 'SELECTION IN PROGRESS') {
+        showToast('Seleksi sudah dikunci & sedang diproses editor.');
+        return;
+      }
+      const idx = p.selectedIds.indexOf(photoId);
+      if (idx >= 0) {
+        p.selectedIds.splice(idx, 1);
+      } else {
+        if (p.selectedIds.length >= p.limit) {
+          showToast(`Kuota maksimal ${p.limit} foto sudah penuh.`);
+          return;
+        }
+        p.selectedIds.push(photoId);
+      }
+      saveProjects();
+      renderClientPortal();
+    }
+
+    function submitClientSelection() {
+      const p = activeClientProject;
+      if (!p || p.selectedIds.length === 0) {
+        showToast('Pilih minimal 1 foto terlebih dahulu.');
+        return;
+      }
+      p.status = 'READY FOR EDITING';
+      saveProjects();
+      renderClientPortal();
+      showToast('Berhasil! Seleksi dikunci & masuk antrean editor.');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // Auto-open client portal if ?token= exists in URL
+    const urlToken = new URLSearchParams(window.location.search).get('token');
+    if (urlToken) {
+      const found = projects.find(p => p.token.toLowerCase() === urlToken.toLowerCase());
+      if (found) {
+        activeClientProject = found;
+        switchView('client');
+      }
+    }
+    lucide.createIcons();
+  </script>
+</body>
+</html>
